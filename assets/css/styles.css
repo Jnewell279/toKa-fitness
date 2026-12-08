@@ -1,8 +1,45 @@
+body{
+    height:100vh;
+    margin:20px
+}
+
+/*grid stuff*/
 .grid_third{
     display:grid;
     grid-template-columns: 1fr 1fr 1fr;
+}
+.grid_col_gap{
+    column-gap:5%;
+}
+.grid_pair{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/*stuff*/
+.border{
     border:solid;
 }
+.margin_b{
+    margin-bottom:30px;
+}
+.full_margin{
+    margin:10%;
+}
+/*sizing stuff*/
+.header_height{
+    height:10%;
+}
+.quarter_height{
+    height:25%;
+}
+.half_height{
+    height: 50%;
+}
+.full_height{
+    height:100%;
+}
+
 /* flex displays*/
 .flex_top_left{
     display:flex;
