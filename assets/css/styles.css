@@ -1,6 +1,6 @@
 body{
-    height:100vh;
-    margin:20px
+    height:94vh;
+    margin:20px;
 }
 
 /*grid stuff*/
@@ -15,7 +15,11 @@ body{
     display:grid;
     grid-template-columns: 1fr 1fr;
 }
-
+/*error stuff*/
+.error_box{
+    background-color:#ff1f1f;
+    border:#ff0000;
+}
 /*stuff*/
 .border{
     border:solid;
@@ -39,8 +43,13 @@ body{
 .full_height{
     height:100%;
 }
-
+.triple_height{
+    height:75%;
+}
 /* flex displays*/
+.flex_col{
+    flex-direction: column;
+}
 .flex_top_left{
     display:flex;
     justify-content: top;
