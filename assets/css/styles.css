@@ -17,9 +17,8 @@ body{
 }
 /*error stuff*/
 .error_box{
-    background-color:#ff1f1f;
-    border:#ff0000;
-    color:#ffffff;
+    border:#f00;
+    color:#f00;
 }
 /*stuff*/
 .border{
@@ -30,6 +29,10 @@ body{
 }
 .full_margin{
     margin:10%;
+}
+.margin_center{
+    margin-left: 40%;
+    margin-right: 40%;
 }
 /*sizing stuff*/
 .header_height{
