@@ -11,7 +11,7 @@ function redirect_error($msg){
 function redirect_success(){
     header("location: ../");
     exit();
-}
+}   
 function check_inputs($value){
     if(FILTER_VAR($value, FILTER_VALIDATE_EMAIL)){
         echo 'work 1';
@@ -19,7 +19,7 @@ function check_inputs($value){
         if(preg_match("/^(?!\s+$)[\p{L}0-9'-@]{1,255}$/u", $value)){
             echo 'work 2';
         }else{
-            redirect_error("you have entered unallowed characters");
+            redirect_error("you have entered unallowed characters.");
         }
     }
 }
@@ -29,15 +29,22 @@ if($_SERVER['REQUEST_METHOD'] === "POST"){
     $email = $_POST['email'];
     $password = $_POST['password'];
 
-    $sql = "SELECT email FROM users WHERE ':email'=$email";
+    check_inputs($email);
+    check_inputs($password);
+
+    $sql = "SELECT password_hash FROM users WHERE :email";
     $stmt = $pdo->prepare($sql);
     $stmt->execute([":email" => $email]);
     $hash = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if($hash && password_verify($pass, $hash['password'])){
+    if($hash && password_verify($password, $hash['password_hash'])){
         session_regenerate_id(true); // Prevents session fixation attacks
 
         $_SESSION['username'] = $row['username'];
+        redirect_success();
+    }else{
+        redirect_error("you have entered unallowed characters.");
     }
 }
+
 ?>

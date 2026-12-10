@@ -17,7 +17,7 @@
                 <input placeholder="email@email.com" type="text" name="email" required class="full_width"></p>
             <p><label>Password Allowed characters(a-z A-Z 0-9)</label>
                 <input placeholder="password" type="password" name="password" required class="full_width"></p>
-            <input class="flex_center margin_center" type="submit" value="Join">
+            <input class="flex_center margin_center" type="submit" value="login">
         </form>
     </div>
     <div></div>
