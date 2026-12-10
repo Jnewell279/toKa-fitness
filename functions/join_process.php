@@ -20,21 +20,22 @@ if($_SERVER['REQUEST_METHOD'] === "POST"){
     $con_pass = $_POST['con_pass'];
     $email = $_POST['email'];
 
-    if(preg_match("/^(?!\s+$)[\p{L}0-9\s'-]{1,255}$/u", $username)){
-        if(preg_match("/^(?!\s+$)[\p{L}0-9\s'-]{1,255}$/u", $password)){
+    if(preg_match("/^(?!\s+$)[\p{L}0-9]{1,255}$/u", $username)){
+        if(preg_match("/^(?!\s+$)[\p{L}0-9]{1,255}$/u", $password)){
             if($password == $con_pass){
-                if(preg_match("/^(?!\s+$)[\p{L}0-9\s'-@]{1,255}$/u", $email)){
+                if(preg_match("/^(?!\s+$)[\p{L}0-9'-@]{1,255}$/u", $email)){
                     if(FILTER_VAR($email, FILTER_VALIDATE_EMAIL)){
 
                         $sql_e = "SELECT email from users";
                         $stmt_e = $pdo->prepare($sql_e);
                         $stmt_e->execute([]);
-                        $row = $stmt_e->fetch(PDO::FETCH_ASSOC);
+                        $row = $stmt_e->fetchAll(PDO::FETCH_ASSOC);//might break
 
-                        foreach($row['email']){
-                            if($row == $email){
-
-                            }}
+                        foreach($row as $row){
+                            if($row['email'] == $email){
+                                redirect_error("This email already exists: Please enter a different email.");
+                            }
+                            }
 
                         $pass_hash = password_hash($password, PASSWORD_DEFAULT);
 
