@@ -32,7 +32,7 @@ if($_SERVER['REQUEST_METHOD'] === "POST"){
     check_inputs($email);
     check_inputs($password);
 
-    $sql = "SELECT password_hash FROM users WHERE :email";
+    $sql = "SELECT password_hash, username FROM users WHERE email = :email";
     $stmt = $pdo->prepare($sql);
     $stmt->execute([":email" => $email]);
     $hash = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -40,7 +40,7 @@ if($_SERVER['REQUEST_METHOD'] === "POST"){
     if($hash && password_verify($password, $hash['password_hash'])){
         session_regenerate_id(true); // Prevents session fixation attacks
 
-        $_SESSION['username'] = $row['username'];
+        $_SESSION['username'] = $hash['username'];
         redirect_success();
     }else{
         redirect_error("you have entered unallowed characters.");

@@ -11,7 +11,19 @@
         </div>
         <div class="grid_third">
             <div class="flex_center">search</div>
-            <div class="flex_center"><a href = "sign_in.php">Sign in</a></div>
-            <div class="flex_center"><a href = "join.php">Join free</a></div>
+            <div> <?php if(isset($_SESSION['username'])){
+                echo $_SESSION['username'] . "account";
+            }else{
+                echo "<div class='flex_center'><a href = 'sign_in.php'>Sign in</a></div>";
+            }
+                ?>
+            </div>
+            <div><?php if(isset($_SESSION['username'])){
+                echo "signout";
+            }else{
+                echo "<div class='flex_center'><a href = 'join.php'>Join Free</a></div>";
+            }
+                ?>
+            </div>
         </div>
     </div>
