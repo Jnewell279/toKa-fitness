@@ -11,7 +11,7 @@
         </div>
         <div class="grid_third">
             <div class="flex_center">search</div>
-            <div class="flex_center">sign in</div>
-            <div class="flex_center"><a href = "join.php">join free</a></div>
+            <div class="flex_center"><a href = "sign_in.php">Sign in</a></div>
+            <div class="flex_center"><a href = "join.php">Join free</a></div>
         </div>
     </div>

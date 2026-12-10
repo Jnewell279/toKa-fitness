@@ -5,12 +5,23 @@ require __DIR__ . '/../includes/db.php';
 function redirect_error($msg){
     $_SESSION['error_message'] = $msg;
     $_SESSION['error_type'] = "Credentials Error";
-    header("location: ../join.php");
+    header("location: ../sign_in.php");
     exit();
 }
 function redirect_success(){
     header("location: ../");
     exit();
+}
+function check_inputs($value){
+    if(FILTER_VAR($value, FILTER_VALIDATE_EMAIL)){
+        echo 'work 1';
+    }else{
+        if(preg_match("/^(?!\s+$)[\p{L}0-9'-@]{1,255}$/u", $value)){
+            echo 'work 2';
+        }else{
+            redirect_error("you have entered unallowed characters");
+        }
+    }
 }
 
 if($_SERVER['REQUEST_METHOD'] === "POST"){
@@ -18,6 +29,15 @@ if($_SERVER['REQUEST_METHOD'] === "POST"){
     $email = $_POST['email'];
     $password = $_POST['password'];
 
-    $sql
+    $sql = "SELECT email FROM users WHERE ':email'=$email";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([":email" => $email]);
+    $hash = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if($hash && password_verify($pass, $hash['password'])){
+        session_regenerate_id(true); // Prevents session fixation attacks
+
+        $_SESSION['username'] = $row['username'];
+    }
 }
 ?>

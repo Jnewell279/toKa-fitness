@@ -20,8 +20,8 @@ if($_SERVER['REQUEST_METHOD'] === "POST"){
     $con_pass = $_POST['con_pass'];
     $email = $_POST['email'];
 
-    if(preg_match("/^(?!\s+$)[\p{L}0-9]{1,255}$/u", $username)){
-        if(preg_match("/^(?!\s+$)[\p{L}0-9]{1,255}$/u", $password)){
+    if(preg_match("/^(?!\s+$)[\p{L}0-9]{1,50}$/u", $username)){
+        if(preg_match("/^(?!\s+$)[\p{L}0-9]{1,50}$/u", $password)){
             if($password == $con_pass){
                 if(preg_match("/^(?!\s+$)[\p{L}0-9'-@]{1,255}$/u", $email)){
                     if(FILTER_VAR($email, FILTER_VALIDATE_EMAIL)){
