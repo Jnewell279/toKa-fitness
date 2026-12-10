@@ -25,9 +25,20 @@ if($_SERVER['REQUEST_METHOD'] === "POST"){
             if($password == $con_pass){
                 if(preg_match("/^(?!\s+$)[\p{L}0-9\s'-@]{1,255}$/u", $email)){
                     if(FILTER_VAR($email, FILTER_VALIDATE_EMAIL)){
+
+                        $sql_e = "SELECT email from users";
+                        $stmt_e = $pdo->prepare($sql_e);
+                        $stmt_e->execute([]);
+                        $row = $stmt_e->fetch(PDO::FETCH_ASSOC);
+
+                        foreach($row['email']){
+                            if($row == $email){
+
+                            }}
+
                         $pass_hash = password_hash($password, PASSWORD_DEFAULT);
 
-                        $sql = "INSERT INTO users VALUES (:username, :password_hash, :email)";
+                        $sql = "INSERT INTO users(username, password_hash, email) VALUES (:username, :password_hash, :email)";
                         $stmt = $pdo->prepare($sql);
                         $stmt->execute([
                             ":username" => $username,
