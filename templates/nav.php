@@ -12,16 +12,16 @@
         <div class="grid_third">
             <div class="flex_center">search</div>
             <div> <?php if(isset($_SESSION['username'])){
-                echo $_SESSION['username'] . "account";
+                echo $_SESSION['username'] . '<div class="flex_center">account</div>';
             }else{
-                echo "<div class='flex_center'><a href = 'sign_in.php'>Sign in</a></div>";
+                echo '<div class="flex_center"><a href = "sign_in.php">Sign in</a></div>';
             }
                 ?>
             </div>
             <div><?php if(isset($_SESSION['username'])){
-                echo "signout";
+                echo '<div class="flex_center"><a href="functions/signout_process.php">Sign Out</a></div>';
             }else{
-                echo "<div class='flex_center'><a href = 'join.php'>Join Free</a></div>";
+                echo '<div class="flex_center"><a href = "join.php">Join Free</a></div>';
             }
                 ?>
             </div>
