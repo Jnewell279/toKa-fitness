@@ -3,8 +3,8 @@ session_start();
 require __DIR__ . '/../includes/db.php';
 
 function redirect_error($msg){
-    $_SESSION['error_message'] = $msg;
-    $_SESSION['error_type'] = "Credentials Error";
+    $_SESSION['message'] = $msg;
+    $_SESSION['type'] = "Credentials Error";
     header("location: ../join.php");
     exit();
 }

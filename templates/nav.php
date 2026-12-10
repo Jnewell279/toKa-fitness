@@ -1,7 +1,7 @@
 <div class="grid_third border grid_col_gap header_height margin_b">
         <div class="grid_third ">
             <div class="flex_center">logo</div>
-            <div class="flex_center">home</div>
+            <div class="flex_center"><a href = "index.php">Home</a></div>
             <div class="flex_center">content</div>
         </div>
         <div class = "grid_third">

@@ -1,11 +1,12 @@
-<?php
-if( isset($_SESSION['message'])){
-    echo $_SESSION['message'];
-}
-?>
+<div class="quarter_width flex_center error_box header_height ">
+    <?php
+    if( isset($_SESSION['message'])){
+        echo $_SESSION['message'];
+    }
+    ?>
+</div>
 
-
-<form class="flex_center flex_col triple_height" method="post" action="functions/join_process.php">
+<form class="flex_center flex_col set_height" method="post" action="functions/join_process.php">
     <p><label>Username</label>
         <input placeholder="username" type="text" name="username" required></p>
     <p><label>Email</label>
