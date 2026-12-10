@@ -34,6 +34,12 @@ body{
     margin-left: 40%;
     margin-right: 40%;
 }
+.button_box{
+    border: #414141;
+    background-color: #fff;
+    color:#000;
+    border-radius:10px;
+}
 /*sizing stuff*/
 .header_height{
     height:10%;
@@ -54,6 +60,9 @@ body{
     height:63vh;
 }
 /*width*/
+.button_width{
+    width: 50px;
+}
 .quarter_width{
     width:25%;
 }

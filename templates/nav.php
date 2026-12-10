@@ -1,27 +1,28 @@
-<div class="grid_third border grid_col_gap header_height margin_b">
+<link rel="stylesheet" href="/assets/css/styles.css">
+<div class="grid_third border grid_col_gap full_height margin_b">
         <div class="grid_third ">
-            <div class="flex_center">logo</div>
-            <div class="flex_center"><a href = "index.php">Home</a></div>
-            <div class="flex_center">content</div>
+            <button class="flex_center border button_width button_box half_height">logo</button>
+            <button class="flex_center border button_width button_box half_height"><a href = "index.php">Home</a></button>
+            <button class="flex_center border button_width button_box half_height">content</button>
         </div>
         <div class = "grid_third">
-            <div class="flex_center_left flex_center">plans</div>
-            <div class="flex_center_left flex_center">book</div>
-            <div class="flex_center_left flex_center">community</div>
+            <button class="flex_center_left border button_width button_box half_height">plans</button>
+            <button class="flex_center_left border button_width button_box half_height">book</button>
+            <button class="flex_center_left border button_width button_box half_height">community</button>
         </div>
         <div class="grid_third">
-            <div class="flex_center">search</div>
+            <button class="flex_center border button_width button_box half_height">search</button>
             <div> <?php if(isset($_SESSION['username'])){
-                echo $_SESSION['username'] . '<div class="flex_center">account</div>';
+                echo $_SESSION['username'] . '<button class="flex_center border button_width button_box half_height">account</button>';
             }else{
-                echo '<div class="flex_center"><a href = "sign_in.php">Sign in</a></div>';
+                echo '<button class="flex_center border button_width button_box half_height"><a href = "sign_in.php">Sign in</a></button>';
             }
                 ?>
             </div>
             <div><?php if(isset($_SESSION['username'])){
-                echo '<div class="flex_center"><a href="functions/signout_process.php">Sign Out</a></div>';
+                echo '<button class="flex_center border button_width button_box half_height"><a href="functions/signout_process.php">Sign Out</a></button>';
             }else{
-                echo '<div class="flex_center"><a href = "join.php">Join Free</a></div>';
+                echo '<button class="flex_center border button_width button_box half_height"><a href = "join.php">Join Free</a></button>';
             }
                 ?>
             </div>

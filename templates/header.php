@@ -11,6 +11,6 @@ include __DIR__ . "/../includes/db.php";
     <title><?php echo $page_title . " - " . $site_name; ?></title>
 </head>
 <body>
-    <div></div><!--copying-->
+    <div class="header_height margin_b">
     <?php require __DIR__ . '/../templates/nav.php'?>
-    
+    </div>

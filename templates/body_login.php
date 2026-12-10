@@ -1,15 +1,12 @@
 <div class="grid_third">
     <div></div>
-    <div class="">
-        <div class="full_width header_height flex_center margin_b">
-            <div class="border error_box full_height flex_center">
-                <?php
-                if( isset($_SESSION['message'])){
+    <div class="full_height">
+        <?php if( isset($_SESSION['message'])){
+            echo '<div class="full_width header_height flex_center margin_b">
+                <div class="border error_box full_height flex_center">';
                     echo $_SESSION['message'];
-                }
-                ?>
-            </div>
-        </div>
+            echo "</div>
+            </div>";}?>
 
 
         <form class="flex_center_left flex_col set_height" method="post" action="functions/login_process.php">
