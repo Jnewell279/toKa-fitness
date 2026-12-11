@@ -12,19 +12,27 @@
         </div>
         <div class="grid_third">
             <button class="flex_center border button_width button_box half_height">search</button>
-            <div> <?php if(isset($_SESSION['username'])){
-                echo $_SESSION['username'] . '<button class="flex_center border button_width button_box half_height">account</button>';
-            }else{
-                echo '<button class="flex_center border button_width button_box half_height"><a href = "sign_in.php">Sign in</a></button>';
-            }
-                ?>
+            <div> 
+            <?php
+                if(isset($_SESSION['admin'])){
+                    require __DIR__ . '/../functions/admin_process.php';
+                }else{
+                    if(isset($_SESSION['username'])){
+                        echo '<button class="flex_center border button_width button_box half_height">account</button>';
+                    }else{
+                        echo '<button class="flex_center border button_width button_box half_height"><a href = "sign_in.php">Sign in</a></button>';
+                    }
+                }
+            ?>
             </div>
-            <div><?php if(isset($_SESSION['username'])){
-                echo '<button class="flex_center border button_width button_box half_height"><a href="functions/signout_process.php">Sign Out</a></button>';
-            }else{
-                echo '<button class="flex_center border button_width button_box half_height"><a href = "join.php">Join Free</a></button>';
-            }
-                ?>
+            <div>
+            <?php
+                if(isset($_SESSION['username'])){
+                    echo '<button class="flex_center border button_width button_box half_height"><a href="functions/signout_process.php">Sign Out</a></button>';
+                }else{
+                    echo '<button class="flex_center border button_width button_box half_height"><a href = "join.php">Join Free</a></button>';
+                }
+            ?>
             </div>
             <?php
             ?>
