@@ -3,7 +3,7 @@ session_start();
 require __DIR__ . '/../includes/db.php';
 
 function redirect_error($msg){
-    $_SESSION['error_message'] = $msg;
+    $_SESSION['login_message'] = $msg;
     $_SESSION['error_type'] = "Credentials Error";
     header("location: ../sign_in.php");
     exit();

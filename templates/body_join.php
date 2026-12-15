@@ -4,8 +4,8 @@
         <div class="full_width header_height flex_center margin_b">
             <div class="border error_box full_height flex_center">
                 <?php
-                if( isset($_SESSION['message'])){
-                    echo $_SESSION['message'];
+                if( isset($_SESSION['join_message'])){
+                    echo $_SESSION['join_message'];
                 }
                 ?>
             </div>

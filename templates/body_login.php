@@ -1,10 +1,10 @@
 <div class="grid_third">
     <div></div>
     <div class="full_height">
-        <?php if (isset($_SESSION['message'])): ?>
+        <?php if (isset($_SESSION['login_message'])): ?>
             <div class="full_width header_height flex_center margin_b">
                 <div class="border error_box full_height flex_center">
-                    <?= htmlspecialchars($_SESSION['message']) ?>
+                    <?= htmlspecialchars($_SESSION['login_message']) ?>
                 </div>
             </div>
         <?php endif; ?>
