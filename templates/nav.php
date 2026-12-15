@@ -7,7 +7,7 @@
         </div>
         <div class = "grid_third">
             <button class="flex_center_left border button_width button_box half_height">plans</button>
-            <button class="flex_center_left border button_width button_box half_height">book</button>
+            <button class="flex_center_left border button_width button_box half_height"><a href="book.php">Book</a></button>
             <button class="flex_center_left border button_width button_box half_height">community</button>
         </div>
         <div class="grid_third">

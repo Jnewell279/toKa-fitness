@@ -43,7 +43,7 @@ body{
     margin-bottom:20px;
 }
 .full_margin{
-    margin:10%;
+    margin:10px;
 }
 .margin_center{
     margin-left: 40%;
@@ -52,13 +52,17 @@ body{
 .margin_left{
     margin-left:20px;
 }
+/*specifics*/
 .button_box button{
     border-color: #414141;
     background-color: #fff;
     color:#000;
     border-radius:10px;
 }
-
+.book_display_grid{
+    display:grid;
+    grid-template-rows:1fr 8fr;
+}
 /*sizing stuff*/
 .header_height{
     height:10%;
@@ -80,7 +84,7 @@ body{
 }
 /*width*/
 .button_width{
-    width: 50px;
+    width: 80px;
 }
 .quarter_width{
     width:25%;
