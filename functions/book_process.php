@@ -3,7 +3,7 @@ session_start();
 require __DIR__ . "/../includes/db.php";
 
 function redirect_error($msg) {
-    $_SESSION['join_message'] = $msg;
+    $_SESSION['booking_message'] = $msg;
     $_SESSION['type'] = "Credentials Error";
     header("location: ../book.php");
     exit();

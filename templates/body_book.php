@@ -48,7 +48,7 @@
                 <label>Email</label>
                 <input placeholder="email@email.com" type="text" name="email" class=""></p>
 
-            <input type="submit" value="Sign in">
+            <input type="submit" value="Book">
         </form>
     </div>
     <div></div>
