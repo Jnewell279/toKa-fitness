@@ -1,21 +1,19 @@
-
-
 <div class="grid_third">
     <div></div>
     <div class="full_height">
-        <?php if (isset($_SESSION['booking_message'])): ?>
-            <div class="full_width header_height flex_center margin_b">
+        <div class="full_width header_height flex_center margin_b">
+            <?php if (isset($_SESSION['booking_message'])): ?>  
                 <div class="border error_box full_height flex_center">
                     <?= htmlspecialchars($_SESSION['booking_message']) ?>
                 </div>
-            </div>
-        <?php endif; ?>
+        
+            <?php endif; ?>
+        </div>
 
-
-        <form method="post" action="/function/book_process.php" class="">
+        <form method="post" action="/function/book_process.php" class="set_height margin_bb">
             <p>
                 <label>Available slots</label>
-                <input list="trainer_times" placeholder="" type="text" name="start_at" class="">
+                <input list="trainer_times" placeholder="times" type="text" name="start_at" class="">
                     <datalist id="trainer_times">
                         <?php 
                         $sql="SELECT * FROM pt_slots";
@@ -32,7 +30,7 @@
             </p>
             <p>
                 <label>Available classes</label>
-                <input list="classes" placeholder="" type="text" name="start_at" class="">
+                <input list="classes" placeholder="classes" type="text" name="start_at" class="">
                     <datalist id="classes">
                         <?php 
                         $sql="SELECT * FROM class_sessions";
