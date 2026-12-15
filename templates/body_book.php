@@ -10,10 +10,10 @@
             <?php endif; ?>
         </div>
 
-        <form method="post" action="/function/book_process.php" class="set_height margin_bb">
+        <form method="post" action="functions/book_process.php" class="set_height margin_bb">
             <p>
                 <label>Available slots</label>
-                <input list="trainer_times" placeholder="times" type="text" name="start_at" class="">
+                <input list="trainer_times" placeholder="times" type="text" name="time" class="">
                     <datalist id="trainer_times">
                         <?php 
                         $sql="SELECT * FROM pt_slots";
@@ -30,7 +30,7 @@
             </p>
             <p>
                 <label>Available classes</label>
-                <input list="classes" placeholder="classes" type="text" name="start_at" class="">
+                <input list="classes" placeholder="classes" type="text" name="class" class="">
                     <datalist id="classes">
                         <?php 
                         $sql="SELECT * FROM class_sessions";
@@ -47,6 +47,8 @@
             <p>
                 <label>Email</label>
                 <input placeholder="email@email.com" type="text" name="email" class=""></p>
+
+            <input type="submit" value="Sign in">
         </form>
     </div>
     <div></div>
