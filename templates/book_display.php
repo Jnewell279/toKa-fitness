@@ -36,8 +36,24 @@
             </div>
 
             <div class="border grid_row_three full_height">
-                <div class=""><button><a href="pt_book.php">make a class now</a></button></div>
                 <div class=""></div>
+                <div class="">
+                    <?php
+                    if(isset($_SESSION['username'])){
+                        $sql_a = "SELECT * FROM users WHERE username=:user";
+                        $stmt_a = $pdo->prepare($sql_a);
+                        $stmt_a->execute([':user'=>$_SESSION["username"]]);
+                        $row_a = $stmt_a->fetchAll(PDO::FETCH_ASSOC);
+
+                        if ($row_a && $row_a["role"] == "trainer"){
+                            echo '<button><a href="pt_book.php">make a class now</a></button>';
+                        }else{
+                            echo "some thing is going to go here don't know yet";
+                        }
+                        
+                    }
+                    ?>
+                </div>
                 <div class=""></div>
             </div>
 
