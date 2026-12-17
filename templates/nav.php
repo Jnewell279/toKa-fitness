@@ -18,7 +18,7 @@
                     require __DIR__ . '/../functions/admin_process.php';
                 }else{
                     if(isset($_SESSION['username'])){
-                        echo '<button class="flex_center border button_width button_box half_height margin_t">account</button>';
+                        echo '<button class="flex_center border button_width button_box half_height margin_t"><a href = "account.php">Account</a></button>';
                     }else{
                         echo '<button class="flex_center border button_width button_box half_height margin_t"><a href = "sign_in.php">Sign in</a></button>';
                     }
