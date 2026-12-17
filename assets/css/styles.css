@@ -2,7 +2,6 @@ body{
     height:94vh;
     margin:20px;
 }
-
 /*grid stuff*/
 .grid_third{
     display:grid;
@@ -55,8 +54,11 @@ body{
 .margin_left{
     margin-left:20px;
 }
+.margin_t{
+    margin-top:15px;
+}
 /*specifics*/
-.button_box button{
+.button_box{
     border-color: #414141;
     background-color: #fff;
     color:#000;
