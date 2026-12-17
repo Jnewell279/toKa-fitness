@@ -31,13 +31,12 @@
         <div class="grid_row_pair grid_row_gap">
             <div class="border grid_row_three full_height">
                 <div class="Book now"></div>
-                <div class=""><button><a href="book.php">book now</a>
-                </button></div>
+                <div class=""><button><a href="book.php">book now</a></button></div>
                 <div class=""></div>
             </div>
 
             <div class="border grid_row_three full_height">
-                <div class=""></div>
+                <div class=""><button><a href="pt_book.php">make a class now</a></button></div>
                 <div class=""></div>
                 <div class=""></div>
             </div>
